@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open in browser</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin:0; padding:24px; }
+    .card { max-width: 720px; margin: 0 auto; padding: 24px; border: 1px solid #ddd; border-radius: 12px; }
+    h1 { margin-top: 0; }
+    p { line-height: 1.5; }
+    .btn { display:inline-block; margin-top:12px; padding:14px 18px; border:1px solid #333; border-radius:10px; text-decoration:none; }
+    small { color:#666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Open this link in your browser</h1>
+    <p>Sometimes TikTok opens links inside the app. Use the button below to open it outside in your browser.</p>
+    <a id="openBtn" class="btn" href="#">Open now</a>
+    <p id="hint"><small></small></p>
+  </div>
+
+  <script>
+    const DEST = "https://www.classicfootballshirts.co.uk/?ref=nature&cid=&utm_source=Affiliates&utm_medium=referral&utm_campaign=Tapfiliate";
+
+    const ua = navigator.userAgent || "";
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    const btn = document.getElementById("openBtn");
+    const hint = document.querySelector("#hint small");
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (isAndroid) {
+        // Intent to Chrome with fallback
+        const intent = "intent://" + DEST.replace(/^https?:\/\//,"") +
+          "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+          encodeURIComponent(DEST) + ";end";
+        window.location.href = intent;
+        // fallback in case intent fails
+        setTimeout(() => window.location.href = DEST, 800);
+      } else {
+        // iOS: just open the normal link
+        window.location.href = DEST;
+      }
+    });
+
+    if (isAndroid) {
+      hint.textContent = "If it still opens inside TikTok, tap ⋮ and choose 'Open in Chrome'.";
+    } else if (isIOS) {
+      hint.textContent = "On iPhone: tap the button. If it stays inside TikTok, press ⋯ and choose 'Open in Safari'.";
+    } else {
+      hint.textContent = "If it doesn’t work, copy and paste the link into your browser.";
+    }
+  </script>
+</body>
+</html>
